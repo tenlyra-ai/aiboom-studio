@@ -7,9 +7,13 @@
 
 ```bash
 npx aiboom-studio
+# или напрямую из GitHub:
+npx github:tenlyra-ai/aiboom-studio
 ```
 
 Студия откроется по адресу `http://127.0.0.1:4310/`. Больше ничего ставить не нужно.
+
+![Интерфейс aiboom-studio](./docs/screenshot-ru.png)
 
 ## Что внутри
 

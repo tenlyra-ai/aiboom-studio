@@ -51,6 +51,13 @@
     "local-first"
   ],
   "homepage": "https://aiboom.ai/?utm_source=github&utm_campaign=aiboom_studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tenlyra-ai/aiboom-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tenlyra-ai/aiboom-studio/issues"
+  },
   "dependencies": {},
   "devDependencies": {}
 }

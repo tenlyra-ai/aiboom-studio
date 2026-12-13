@@ -7,9 +7,13 @@ One command, one key, and everything you render is saved on your own disk.
 
 ```bash
 npx aiboom-studio
+# or directly from GitHub:
+npx github:tenlyra-ai/aiboom-studio
 ```
 
 The studio opens at `http://127.0.0.1:4310/`. That is the whole install.
+
+![aiboom-studio local interface](./docs/screenshot-en.png)
 
 ## What you get
 
