@@ -1,0 +1,56 @@
+{
+  "name": "aiboom-studio",
+  "version": "1.0.0",
+  "description": "Open-source local AI studio for video, photo, music and 4K upscale models. One command, one key, or bring your own provider.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "aiboom-studio": "./bin/aiboom-studio.js"
+  },
+  "main": "./src/server.js",
+  "exports": {
+    ".": "./src/server.js",
+    "./storage": "./src/storage.js",
+    "./providers": "./src/providers/index.js",
+    "./providers/base": "./src/providers/base.js"
+  },
+  "files": [
+    "bin/aiboom-studio.js",
+    "src/cli.js",
+    "src/localFiles.js",
+    "src/netUtil.js",
+    "src/providers/aiboomMcp.js",
+    "src/providers/base.js",
+    "src/providers/customByok.js",
+    "src/providers/index.js",
+    "src/server.js",
+    "src/storage.js",
+    "public/app.js",
+    "public/favicon.svg",
+    "public/index.html",
+    "public/styles.css",
+    "LICENSE",
+    "README.md",
+    "README.ru.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/aiboom-studio.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "ai",
+    "studio",
+    "video-generation",
+    "image-generation",
+    "music-generation",
+    "mcp",
+    "byok",
+    "local-first"
+  ],
+  "homepage": "https://aiboom.ai/?utm_source=github&utm_campaign=aiboom_studio",
+  "dependencies": {},
+  "devDependencies": {}
+}
