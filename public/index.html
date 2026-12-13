@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="studio-session" content="__STUDIO_SESSION__">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>aiboom-studio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-brand">
+      <a class="brand" href="/" aria-label="aiboom-studio">
+        <svg class="logo" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="7" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="21" cy="7" r="2.2" fill="#E11D48"/>
+        </svg>
+        <span>aiboom-studio</span>
+      </a>
+      <span class="brand-tag hide-m" id="brandTag">MIT · localhost</span>
+    </div>
+    <div class="top-actions">
+      <span class="pill hide-m" id="localPill"><span class="dot dot-ok" aria-hidden="true"></span><span id="localLabel">127.0.0.1</span></span>
+      <span class="pill" id="providerPill"><span class="dot dot-idle" id="providerDot" aria-hidden="true"></span><span id="providerLabel">aiboom.ai/mcp</span></span>
+      <div class="seg" role="group" aria-label="Language" id="langToggle">
+        <button type="button" class="seg-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="seg-btn" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" data-i18n-aria="theme_toggle" aria-label="Toggle theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="icon-label" id="themeLabel">Dark</span>
+      </button>
+      <button type="button" class="key-btn" id="openKey" data-i18n="btn_key">API Key &amp; Gateway</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Models">
+      <div class="tabs" role="tablist" id="catTabs">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-cat="video" data-i18n="cat_video">Video</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-cat="photo" data-i18n="cat_photo">Photo</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-cat="music" data-i18n="cat_music">Music</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-cat="tools" data-i18n="cat_tools">Tools</button>
+      </div>
+      <label class="search">
+        <span class="sr-only" data-i18n="search_label">Search models</span>
+        <input type="search" id="search" autocomplete="off" spellcheck="false" data-i18n-placeholder="search_ph" placeholder="Search models">
+      </label>
+      <div class="preview-note" id="previewNote" hidden></div>
+      <div class="model-list" id="modelList"></div>
+      <div class="provider-box">
+        <div class="provider-title" data-i18n="byok_title">Open provider standard</div>
+        <p class="provider-desc" data-i18n="byok_desc">By default one aiboom.ai key unlocks 56+ models, with 45 free starter credits after sign-in and no card. You can also plug in your own BYOK adapter.</p>
+      </div>
+    </aside>
+
+    <main class="center">
+      <div class="stage">
+        <div class="stage-head">
+          <h1 class="stage-title" data-i18n="stage_title">Local studio</h1>
+          <span class="stage-sub mono" id="rendersPath">~/.aiboom-studio/renders/</span>
+        </div>
+        <div class="gallery" id="gallery" aria-live="polite"></div>
+        <section class="empty" id="emptyState" hidden>
+          <h2 class="empty-title" data-i18n="empty_title">Your renders will appear here</h2>
+          <ol class="empty-steps">
+            <li><span data-i18n="empty_step1">Get a free aiboom.ai key: 45 starter credits after sign-in, no card required.</span></li>
+            <li><span data-i18n="empty_step2">Paste it in API Key &amp; Gateway. It is stored only on this computer.</span></li>
+            <li><span data-i18n="empty_step3">Pick a model, get a server quote, then confirm to generate. Files are saved to the local renders folder.</span></li>
+          </ol>
+          <div class="empty-actions">
+            <a class="btn-ghost btn-inline" id="emptySignup" href="https://aiboom.ai/?utm_source=github&amp;utm_campaign=aiboom_studio" target="_blank" rel="noopener noreferrer" data-i18n="empty_signup">Get a free key</a>
+            <button type="button" class="btn-primary btn-inline" id="emptyConnect" data-i18n="empty_connect">Connect key</button>
+          </div>
+        </section>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="sr-only" for="prompt" data-i18n="prompt_label">Prompt</label>
+        <textarea class="prompt" id="prompt" rows="3" maxlength="8000" data-i18n-placeholder="prompt_ph" placeholder="Describe the shot"></textarea>
+        <div class="refs" id="refsBox" hidden>
+          <label class="field">
+            <span class="field-label" id="refsLabel" data-i18n="refs_label">Reference image URLs (https, one per line)</span>
+            <textarea class="field-input mono" id="imageUrls" rows="2" spellcheck="false" placeholder="https://"></textarea>
+          </label>
+        </div>
+        <div class="refs" id="audioBox" hidden>
+          <label class="field">
+            <span class="field-label" data-i18n="audio_label">Audio URL (https)</span>
+            <input class="field-input mono" id="audioUrl" type="url" spellcheck="false" placeholder="https://">
+          </label>
+        </div>
+        <div class="composer-foot">
+          <div class="chip-row" id="aspectChips" role="group" aria-label="Aspect ratio"></div>
+          <div class="selects">
+            <label class="sel" id="durationWrap" hidden>
+              <span class="sel-label" data-i18n="duration">Duration</span>
+              <select id="duration"></select>
+            </label>
+            <label class="sel" id="resolutionWrap" hidden>
+              <span class="sel-label" data-i18n="resolution">Resolution</span>
+              <select id="resolution"></select>
+            </label>
+          </div>
+          <span class="mono selected-label" id="selectedLabel"></span>
+        </div>
+      </form>
+    </main>
+
+    <aside class="inspector" aria-label="Quote">
+      <section class="box">
+        <h3 class="box-title" data-i18n="quote_head">Pre-run server quote</h3>
+        <div class="kv-row"><span class="kv-k" data-i18n="k_model">Model</span><span class="kv-v" id="qModel">-</span></div>
+        <div class="kv-row"><span class="kv-k" data-i18n="k_params">Parameters</span><span class="kv-v tabular" id="qParams">-</span></div>
+        <div class="kv-row"><span class="kv-k" data-i18n="k_route">Gateway</span><span class="kv-v" id="qRoute">aiboom.ai/mcp</span></div>
+        <div class="quote-total">
+          <span class="quote-label" data-i18n="k_cost">Exact price</span>
+          <span class="quote-num tabular" id="qCost">-</span>
+        </div>
+        <p class="quote-expiry tabular" id="qExpiry" aria-live="polite"></p>
+        <div class="btn-col">
+          <button type="button" class="btn-primary" id="btnQuote" data-i18n="btn_quote">Get server quote</button>
+          <button type="button" class="btn-primary btn-rec" id="btnStart" disabled>
+            <span class="rec-dot" aria-hidden="true"></span><span data-i18n="btn_confirm">Confirm &amp; generate</span>
+          </button>
+        </div>
+        <p class="quote-msg" id="qMsg" role="status"></p>
+      </section>
+      <div class="safety">
+        <strong data-i18n="safety_title">Balance protection.</strong>
+        <span data-i18n="safety_body">Nothing is generated without a fresh server quote that you confirm. Changing the model or any parameter cancels the quote. The job status shows refunds reported by the provider.</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="keyModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="modal-head">
+        <h3 id="mTitle" data-i18n="m_title">Connect a generation gateway</h3>
+        <button type="button" class="icon-btn modal-x" id="mClose" data-i18n-aria="m_close" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc" data-i18n="m_desc">The studio stores keys on this computer with file permissions 0600. Each key is sent only to its configured gateway.</p>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-tab="aiboom" data-i18n="m_tab_aiboom">aiboom.ai</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-tab="custom" data-i18n="m_tab_custom">Custom BYOK</button>
+      </div>
+
+      <div class="modal-pane" id="paneAiboom">
+        <div class="bonus">
+          <strong data-i18n="m_bonus_title">45 free starter credits.</strong>
+          <span data-i18n="m_bonus_body">Sign in at aiboom.ai to get 45 credits with no card required. That covers about one short 720p video and one photo. One key unlocks 56+ video, photo, music and 4K upscale models.</span>
+          <a class="bonus-link" href="https://aiboom.ai/?utm_source=github&amp;utm_campaign=aiboom_studio" target="_blank" rel="noopener noreferrer" data-i18n="m_signup">Open aiboom.ai and copy your MCP key</a>
+        </div>
+        <label class="field">
+          <span class="field-label" data-i18n="m_token_label">aiboom MCP token</span>
+          <input class="field-input mono" id="aiboomToken" type="password" autocomplete="off" spellcheck="false" placeholder="mcp_...">
+        </label>
+        <p class="field-hint" id="aiboomHint"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-primary btn-inline" id="saveAiboom" data-i18n="m_verify_save">Verify &amp; Save</button>
+          <button type="button" class="btn-ghost btn-inline" id="disconnectAiboom" data-i18n="m_disconnect">Disconnect</button>
+        </div>
+      </div>
+
+      <div class="modal-pane" id="paneCustom" hidden>
+        <p class="modal-desc" data-i18n="m_byok_txt">Point the studio at a service that implements GET /catalog, POST /quote, POST /start and GET /status/:id, using public HTTPS or a loopback address for a local service.</p>
+        <label class="field">
+          <span class="field-label" data-i18n="m_endpoint">Endpoint URL</span>
+          <input class="field-input mono" id="customEndpoint" type="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:8188">
+        </label>
+        <label class="field">
+          <span class="field-label" data-i18n="m_bearer">Bearer token (optional)</span>
+          <input class="field-input mono" id="customToken" type="password" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="field-hint" id="customHint"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-primary btn-inline" id="saveCustom" data-i18n="m_verify_save">Verify &amp; Save</button>
+          <button type="button" class="btn-ghost btn-inline" id="useAiboom" data-i18n="m_use_aiboom">Switch back to aiboom.ai</button>
+        </div>
+      </div>
+      <p class="quote-msg" id="mMsg" role="status"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
