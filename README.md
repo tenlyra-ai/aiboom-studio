@@ -1,5 +1,11 @@
 # aiboom-studio
 
+> **[Start Free at aiboom.ai (45 Free Credits — No Card Required) →](https://aiboom.ai/?utm_source=npm&utm_medium=readme&utm_campaign=aiboom_studio)**
+>
+> Run **Seedance 2.6** (15s cinema with native audio), **Kling 4.5**, **HappyWan**, **Nano Banana 3**, **Ideogram 4.6**, **Suno V6**, and **4K Upscale** locally behind one key — or use the web studio directly at **[aiboom.ai](https://aiboom.ai/?utm_source=npm&utm_medium=readme&utm_campaign=aiboom_studio)** (`$9/mo` Wholesale Club with **250 credits included**, 60–80% off retail, 100% auto-refund).
+>
+> **[Get Your Free MCP Key in 30 Seconds →](https://aiboom.ai/#s-mcp?utm_source=npm&utm_medium=readme&utm_campaign=aiboom_studio)**
+
 An open-source, local-first AI studio for video, photo, music and 4K upscaling.
 One command, one key, and everything you render is saved on your own disk.
 
@@ -17,13 +23,11 @@ The studio opens at `http://127.0.0.1:4310/`. That is the whole install.
 
 ## What you get
 
-- **56+ models behind one key.** Out of the box the studio connects to the
-  [aiboom.ai](https://aiboom.ai/?utm_source=github&utm_campaign=aiboom_studio) MCP
-  gateway: video, photo, music and 4K upscale models from several vendors, with a
-  single balance.
-- **45 free starter credits.** Sign in at aiboom.ai to get 45 credits with no card
-  required. That is roughly one short 720p video plus one photo. After that you pay
-  aiboom.ai for what you use; the studio itself is free and MIT-licensed.
+- **All top AI video, photo, music & upscale models behind one key.** Out of the box the studio connects to the
+  [aiboom.ai](https://aiboom.ai/?utm_source=npm&utm_medium=readme&utm_campaign=aiboom_studio) MCP
+  gateway (**Seedance 2.6**, **Kling 4.5**, **HappyWan**, **Nano Banana 3**, **Ideogram 4.6**, **Suno V6**) with a single credit balance.
+- **45 free starter credits.** Sign in at [aiboom.ai](https://aiboom.ai/?utm_source=npm&utm_medium=readme&utm_campaign=aiboom_studio) (Google, ChatGPT, Telegram, or Email) to get **45 credits** with no card
+  required. Wholesale Club is **`$9/mo` (250 credits included)**; the local studio itself is free and MIT-licensed.
 - **Bring your own provider.** The open `ProviderAdapter` contract lets you point the
   studio at your own gateway, a local generation service, or anything that speaks four
   HTTP endpoints. No aiboom.ai account is needed for that.

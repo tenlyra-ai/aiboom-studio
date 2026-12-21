@@ -1,5 +1,11 @@
 # aiboom-studio
 
+> **[Начать бесплатно на aiboom.ai (45 бесплатных кредитов без карты) →](https://aiboom.ai/?utm_source=npm&utm_medium=readme_ru&utm_campaign=aiboom_studio)**
+>
+> Запускайте **Seedance 2.6** (15с кино со звуком), **Kling 4.5**, **HappyWan**, **Nano Banana 3**, **Ideogram 4.6**, **Suno V6** и **4K-апскейл** локально по одному ключу — или сразу в браузере на **[aiboom.ai](https://aiboom.ai/?utm_source=npm&utm_medium=readme_ru&utm_campaign=aiboom_studio)** (Клуб **`$9/мес`**, **250 кредитов внутри**, 100% автовозврат при сбое).
+>
+> **[Получить бесплатный MCP-ключ за 30 секунд →](https://aiboom.ai/#s-mcp?utm_source=npm&utm_medium=readme_ru&utm_campaign=aiboom_studio)**
+
 Открытая локальная ИИ-студия для видео, фото, музыки и апскейла 4K.
 Одна команда, один ключ, а все готовые файлы сохраняются на вашем диске.
 
@@ -17,13 +23,9 @@ npx github:tenlyra-ai/aiboom-studio
 
 ## Что внутри
 
-- **56+ моделей по одному ключу.** По умолчанию студия подключается к MCP-шлюзу
-  [aiboom.ai](https://aiboom.ai/?utm_source=github&utm_campaign=aiboom_studio):
-  видео, фото, музыка и апскейл 4K от разных разработчиков с одним балансом.
-- **45 бесплатных стартовых кредитов.** После входа на aiboom.ai вы получаете
-  45 кредитов без привязки карты. Этого хватает примерно на одно короткое видео
-  720p и одно фото. Дальше вы платите aiboom.ai за использование; сама студия
-  бесплатна и распространяется по MIT.
+- **Топовые модели видео, фото, музыки и 4K-апскейла по одному ключу.** По умолчанию студия подключается к MCP-шлюзу
+  [aiboom.ai](https://aiboom.ai/?utm_source=npm&utm_medium=readme_ru&utm_campaign=aiboom_studio) (**Seedance 2.6**, **Kling 4.5**, **HappyWan**, **Nano Banana 3**, **Ideogram 4.6**, **Suno V6**) с единым балансом кредитов.
+- **45 бесплатных стартовых кредитов.** После входа на [aiboom.ai](https://aiboom.ai/?utm_source=npm&utm_medium=readme_ru&utm_campaign=aiboom_studio) (Google, ChatGPT, Telegram или почта) вы получаете **45 кредитов** без привязки карты. Клуб — **`$9/мес` (250 кредитов внутри)**; сама локальная студия бесплатна по лицензии MIT.
 - **Свой провайдер (BYOK).** Открытый контракт `ProviderAdapter` позволяет подключить
   свой шлюз, локальный сервис генерации или любой сервис с четырьмя HTTP-методами.
   Аккаунт aiboom.ai для этого не нужен.
