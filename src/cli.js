@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Storage, defaultDataDir } from './storage.js';
 import { createStudioServer } from './server.js';
 import { DEFAULT_MCP_ENDPOINT } from './providers/aiboomMcp.js';
+import { runLogin, LoginError, DEFAULT_GATEWAY } from './login.js';
 
 export const DEFAULT_PORT = 4310;
 
@@ -15,11 +16,13 @@ export const USAGE = `aiboom-studio - open-source local AI studio (MIT)
 
 Usage:
   npx aiboom-studio [options]
+  npx aiboom-studio login [--gateway <https-url>]   1-click browser sign-in (OAuth + PKCE)
 
 Options:
   --port <number>      Port to listen on (default ${DEFAULT_PORT})
   --data-dir <path>    Data directory for config, history and renders
                        (default ~/.aiboom-studio)
+  --gateway <url>      Gateway origin for login (default ${DEFAULT_GATEWAY})
   --no-open            Do not open the browser automatically
   -v, --version        Print the version and exit
   -h, --help           Show this help and exit
@@ -55,9 +58,15 @@ export function parseCliArgs(argv, env = {}) {
     open: env.AIBOOM_NO_OPEN !== '1',
     help: false,
     version: false,
+    command: 'start',
+    gateway: DEFAULT_GATEWAY,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (i === 0 && arg === 'login') {
+      opts.command = 'login';
+      continue;
+    }
     const [flag, inline] = arg.startsWith('--') && arg.includes('=') ? [arg.slice(0, arg.indexOf('=')), arg.slice(arg.indexOf('=') + 1)] : [arg, undefined];
     const takeValue = () => {
       if (inline !== undefined) return inline;
@@ -74,6 +83,9 @@ export function parseCliArgs(argv, env = {}) {
       case '--data-dir':
         opts.dataDir = takeValue();
         if (!opts.dataDir) throw new CliError('Missing value for --data-dir');
+        break;
+      case '--gateway':
+        opts.gateway = takeValue();
         break;
       case '--no-open':
         opts.open = false;
@@ -142,6 +154,21 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
     return 0;
   }
 
+  if (opts.command === 'login') {
+    const loginStorage = new Storage(opts.dataDir);
+    await loginStorage.init();
+    try {
+      await runLogin({ storage: loginStorage, gateway: opts.gateway, mcpEndpoint: opts.gateway === DEFAULT_GATEWAY ? env.AIBOOM_MCP_URL : undefined });
+      return 0;
+    } catch (err) {
+      if (err instanceof LoginError) {
+        process.stderr.write(`aiboom-studio: ${err.message}\n`);
+        return 1;
+      }
+      throw err;
+    }
+  }
+
   const allowLan = env.AIBOOM_ALLOW_LAN === '1';
   const host = allowLan ? '0.0.0.0' : '127.0.0.1';
   if (allowLan) {
@@ -178,6 +205,11 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
       '\n' +
       '  Press Ctrl+C to stop.\n\n',
   );
+
+  const cfg = await storage.getConfig();
+  if (cfg.provider === 'aiboom' && !cfg.aiboomToken) {
+    process.stdout.write('  Tip: run npx aiboom-studio login for 1-click sign-in (45 free credits, no card).\n\n');
+  }
 
   if (opts.open && !allowLan) openBrowser(url);
 

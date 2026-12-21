@@ -902,7 +902,7 @@ describe('cli', () => {
     assert.match(help.stdout, /Usage:/);
     assert.match(help.stdout, /--data-dir/);
     const version = await run(['--version']);
-    assert.equal(version.stdout.trim(), '1.0.0');
+    assert.equal(version.stdout.trim(), '1.1.0');
     const bad = await run(['--wat']);
     assert.equal(bad.code, 1);
     assert.match(bad.stderr, /Unknown option/);
@@ -930,7 +930,7 @@ describe('cli', () => {
       const port = Number(new URL(url).port);
       const res = await request(port, { path: '/api/health' });
       assert.equal(res.status, 200);
-      assert.equal(res.json().version, '1.0.0');
+      assert.equal(res.json().version, '1.1.0');
       if (process.platform !== 'win32') assert.equal((await fsp.stat(dataDir)).mode & 0o777, 0o700);
     } finally {
       child.kill('SIGTERM');

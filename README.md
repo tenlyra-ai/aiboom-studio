@@ -19,6 +19,17 @@ npx github:tenlyra-ai/aiboom-studio
 
 The studio opens at `http://127.0.0.1:4310/`. That is the whole install.
 
+### 1-click sign-in (no key to copy)
+
+```bash
+npx aiboom-studio login
+```
+
+Your browser opens aiboom.ai, you sign in, and the key is saved locally (`config.json`, mode `0600`).
+**45 free credits are included on sign-in, no card.** It uses standard OAuth 2.1 + PKCE with a
+`127.0.0.1` callback and a 180 s timeout; the key is never printed. Use `--gateway <https-url>`
+for another gateway. If the browser does not open, copy the URL printed in the terminal.
+
 ![aiboom-studio local interface](./docs/screenshot-en.png)
 
 ## What you get
@@ -44,11 +55,13 @@ npx aiboom-studio [options]
   --port <number>      Port to listen on (default 4310)
   --data-dir <path>    Data directory (default ~/.aiboom-studio)
   --no-open            Do not open the browser automatically
+  login [--gateway <url>]  1-click browser sign-in (OAuth + PKCE)
   -v, --version        Print the version
   -h, --help           Show help
 ```
 
-1. Click **API Key & Gateway**, open aiboom.ai, sign in and copy your MCP key.
+0. Easiest: run `npx aiboom-studio login` once and skip steps 1-2.
+1. Or click **API Key & Gateway**, open aiboom.ai, sign in and copy your MCP key.
 2. Paste it and press **Verify & Save**. The key is checked against the gateway
    before it is stored.
 3. Pick a model, write a prompt, press **Get server quote**, then
